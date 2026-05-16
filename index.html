@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="KAIZEN - Professional CODM Loadouts, Sensitivity & HUD">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>KAIZEN | Pro Dev CODM Settings</title>
+   
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        :root {
+            --primary: #ff1a1a;
+            --primary-dark: #b30000;
+            --primary-bright: #ff3333;
+            --secondary: #1a1a1a;
+            --accent: #ffffff;
+            --bg: #050505;
+            --card-bg: #0a0a0a;
+            --surface: #111111;
+            --text: #ffffff;
+            --text-muted: #888888;
+            --border: #222222;
+            --success: #00d084;
+            --info: #ff1a1a;
+            --warning: #ff3333;
+            --glass: rgba(255, 255, 255, 0.02);
+        }
+        [data-theme="light"] {
+            --bg: #f5f5f5;
+            --card-bg: #ffffff;
+            --surface: #f0f0f0;
+            --text: #1a1a1a;
+            --text-muted: #666666;
+            --border: #e0e0e0;
+            --glass: rgba(0, 0, 0, 0.03);
+            --secondary: #e8e8e8;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+        body.performance-mode .particles,
+        body.performance-mode .scanlines,
+        body.performance-mode .noise,
+        body.performance-mode .tech-lines,
+        body.performance-mode .orb,
+        body.performance-mode .corner-accent,
+        body.performance-mode .bg-grid,
+        body.performance-mode .bg-glow,
+        body.performance-mode .ambient-particles,
+        body.performance-mode .vignette {
+            display: none !important;
+        }
+        body.performance-mode .weapon-card,
+        body.performance-mode .settings-card,
+        body.performance-mode .perk-card,
+        body.performance-mode .guide-card,
+        body.performance-mode .fov-card {
+            transform: none !important;
+            box-shadow: none !important;
+        }
+        body.performance-mode .weapon-card:hover,
+        body.performance-mode .settings-card:hover,
+        body.performance-mode .perk-card:hover,
+        body.performance-mode .guide-card:hover,
+        body.performance-mode .fov-card:hover {
+            border-color: var(--primary);
+        }
+
+        /* Scanlines overlay */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(255, 26, 26, 0.015) 0px,
+                rgba(255, 26, 26, 0.015) 1px,
+                transparent 1px,
+                transparent 4px
+            );
+            z-index: -1;
+            pointer-events: none;
+            animation: scanlineMove 12s linear infinite;
+        }
+        @keyframes scanlineMove {
+            0% { background-position: 0 0; }
+            50% { background-position: 0 50px; }
+            100% { background-position: 0 100px; }
+        }
+
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(255, 26, 26, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 26, 26, 0.06) 1px, transparent 1px);
+            background-size: 55px 55px;
+            z-index: -2;
+            pointer-events: none;
+            opacity: 0.75;
+            animation: gridShift 20s linear infinite;
+        }
+        @keyframes gridShift {
+            0% { background-position: 0 0; opacity: 0.75; }
+            50% { opacity: 0.45; }
+            100% { background-position: 55px 55px; opacity: 0.75; }
+        }
+        .bg-glow {
+            position: fixed;
+            top: -30%;
+            left: -30%;
+            width: 160%;
+            height: 160%;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 26, 26, 0.12) 0%, transparent 60%);
+            z-index: -3;
+            animation: pulse 8s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.25; transform: scale(1); }
+            33% { opacity: 0.45; transform: scale(1.03); }
+            66% { opacity: 0.35; transform: scale(1.01); }
+        }
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -5;
+            pointer-events: none;
+            opacity: 0.10;
+        }
+        .orb-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--primary);
+            top: 10%;
+            left: -100px;
+            animation: orbFloat 25s ease-in-out infinite;
+        }
+        .orb-2 {
+            width: 250px;
+            height: 250px;
+            background: #ffffff;
+            bottom: 20%;
+            right: -50px;
+            animation: orbFloat 30s ease-in-out infinite reverse;
+            opacity: 0.08;
+        }
+        .orb-3 {
+            width: 200px;
+            height: 200px;
+            background: var(--primary-dark);
+            top: 60%;
+            left: 30%;
+            animation: orbFloat 35s ease-in-out infinite;
+        }
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(15px, -15px) scale(1.02); }
+            50% { transform: translate(-10px, 10px) scale(0.98); }
+            75% { transform: translate(12px, 8px) scale(1.01); }
+        }
+        .top-nav {
+            position: sticky;
+            top: 0;
+            background: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 0.75rem 1rem;
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(255, 26, 26, 0.4);
+        }
+        .brand-logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        .brand-icon:hover .brand-logo-img {
+            transform: scale(1.08);
+            filter: drop-shadow(0 0 8px rgba(255, 26, 26, 0.6));
+        }
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .control-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        .control-btn:hover {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+        .control-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+        .social-links {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .social-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+        .social-btn.instagram:hover {
+            background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+            border-color: transparent;
+            color: white;
+        }
+        .social-btn.tiktok:hover { 
+            background: #000000; 
+            border-color: #ff0050; 
+            color: #ff0050; 
+        }
+
+        /* Glitch Title Styles */
+        .header {
+            text-align: center;
+            padding: 4rem 1rem 2rem;
+            position: relative;
+        }
+
+        .glitch-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .glitch-title {
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            position: relative;
+            color: #ffffff;
+            text-shadow: 
+                0 0 10px rgba(255, 26, 26, 0.8),
+                0 0 40px rgba(255, 26, 26, 0.4),
+                0 0 80px rgba(255, 26, 26, 0.2);
+            animation: glitchFlicker 3s infinite;
+        }
+
+        .glitch-title::before,
+        .glitch-title::after {
+            content: 'KAIZEN';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg);
+        }
+
+        .glitch-title::before {
+            left: 2px;
+            text-shadow: -2px 0 #ff1a1a;
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitchAnim 2.5s infinite linear alternate-reverse;
+        }
+
+        .glitch-title::after {
+            left: -2px;
+            text-shadow: -2px 0 #ffffff;
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitchAnim2 3s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitchAnim {
+            0% { clip: rect(10px, 9999px, 85px, 0); }
+            20% { clip: rect(63px, 9999px, 130px, 0); }
+            40% { clip: rect(25px, 9999px, 15px, 0); }
+            60% { clip: rect(88px, 9999px, 95px, 0); }
+            80% { clip: rect(45px, 9999px, 60px, 0); }
+            100% { clip: rect(15px, 9999px, 110px, 0); }
+        }
+
+        @keyframes glitchAnim2 {
+            0% { clip: rect(65px, 9999px, 100px, 0); }
+            20% { clip: rect(20px, 9999px, 55px, 0); }
+            40% { clip: rect(90px, 9999px, 130px, 0); }
+            60% { clip: rect(35px, 9999px, 75px, 0); }
+            80% { clip: rect(70px, 9999px, 115px, 0); }
+            100% { clip: rect(5px, 9999px, 50px, 0); }
+        }
+
+        @keyframes glitchFlicker {
+            0%, 90%, 100% { opacity: 1; }
+            92% { opacity: 0.8; }
+            94% { opacity: 1; }
+            96% { opacity: 0.6; }
+            98% { opacity: 1; }
+        }
+
+        .header-subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 0.75rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        .header-subtitle::before {
+            content: '< ';
+            color: var(--primary);
+        }
+        .header-subtitle::after {
+            content: ' />';
+            color: var(--primary);
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            background: var(--primary);
+            margin-left: 4px;
+            animation: blink 0.8s infinite;
+            vertical-align: text-bottom;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        .stat {
+            text-align: center;
+            padding: 0.75rem 1.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            min-width: 100px;
+            transition: all 0.3s;
+        }
+        .stat:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            text-align: center;
+            margin: 4rem 0 2rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            position: relative;
+        }
+        .section-title i {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        .section-title::before,
+        .section-title::after {
+            content: '';
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary));
+        }
+        .section-title::after {
+            background: linear-gradient(90deg, var(--primary), transparent);
+        }
+        .controls {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem 2rem;
+        }
+        .search-box {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto 1.5rem;
+        }
+        .search-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 26, 26, 0.1);
+        }
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 0.6rem 1.2rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-muted);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .filter-btn i {
+            font-size: 0.9rem;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 26, 26, 0.3);
+        }
+        .weapons-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem 3rem;
+        }
+        .weapons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .weapon-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+        .weapon-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(255, 26, 26, 0.1);
+        }
+        .weapon-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), #ffffff);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .weapon-card:hover::before {
+            opacity: 1;
+        }
+        .card-header {
+            position: relative;
+            height: 180px;
+            background: linear-gradient(135deg, var(--surface) 0%, var(--card-bg) 100%);
+            overflow: hidden;
+        }
+        .weapon-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        .weapon-card:hover .weapon-img {
+            transform: scale(1.05);
+        }
+        .badges {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            z-index: 10;
+        }
+        .badge {
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .badge-new {
+            background: var(--primary);
+            color: white;
+            animation: pulse-badge 2s infinite;
+        }
+        .badge-season {
+            background: rgba(255, 26, 26, 0.15);
+            color: var(--primary);
+            border: 1px solid rgba(255, 26, 26, 0.3);
+        }
+        @keyframes pulse-badge {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 26, 26, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(255, 26, 26, 0); }
+        }
+        .card-actions-top {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            z-index: 10;
+        }
+        .action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1rem;
+        }
+        .action-btn:hover, .action-btn.active {
+            background: var(--primary);
+            transform: scale(1.1);
+        }
+        .card-body {
+            padding: 1.25rem;
+        }
+        .weapon-type {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .weapon-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .weapon-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+        .settings-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem 4rem;
+        }
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .settings-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .settings-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(255, 26, 26, 0.1);
+        }
+        .settings-card.featured::before {
+            content: 'PRO';
+            position: absolute;
+            top: 1rem;
+            left: -2.5rem;
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 3rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            transform: rotate(-45deg);
+            z-index: 10;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .settings-preview {
+            height: 200px;
+            background: linear-gradient(135deg, var(--surface) 0%, var(--card-bg) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border-bottom: 1px solid var(--border);
+        }
+        .settings-preview::after {
+            content: attr(data-label);
+            position: absolute;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.3;
+            font-weight: 700;
+        }
+        .settings-content {
+            padding: 1.5rem;
+        }
+        .settings-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .settings-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin: 0 auto 1rem;
+            box-shadow: 0 10px 30px rgba(255, 26, 26, 0.3);
+        }
+        .settings-icon i {
+            color: white;
+            font-size: 1.5rem;
+        }
+        .settings-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .settings-subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+        .big-code-box {
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px dashed var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+        }
+        [data-theme="light"] .big-code-box {
+            background: rgba(0, 0, 0, 0.05);
+        }
+        .big-code-box:hover {
+            border-color: var(--primary);
+            background: rgba(255, 26, 26, 0.05);
+        }
+        .code-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+        .big-code {
+            font-family: 'Courier New', monospace;
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 4px;
+            word-break: break-all;
+            text-shadow: 0 0 10px rgba(255, 26, 26, 0.5);
+        }
+        [data-theme="light"] .big-code {
+            color: var(--primary-dark);
+        }
+        .settings-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        .btn {
+            flex: 1;
+            padding: 1rem;
+            border-radius: 12px;
+            border: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .btn i {
+            font-size: 1rem;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(255, 26, 26, 0.4);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(255, 26, 26, 0.05);
+        }
+        .settings-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            justify-content: center;
+        }
+        .feature-tag {
+            padding: 0.4rem 1rem;
+            background: var(--surface);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .feature-tag i {
+            font-size: 0.8rem;
+            color: var(--primary);
+        }
+        .guide-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem 4rem;
+        }
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .guide-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .guide-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 26, 26, 0.1);
+        }
+        .guide-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), #ffffff);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        .guide-card:hover::before {
+            transform: scaleX(1);
+        }
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.25rem;
+            margin: 0 auto 1rem;
+            box-shadow: 0 8px 20px rgba(255, 26, 26, 0.3);
+        }
+        .guide-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .guide-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            z-index: 3000;
+            opacity: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+        .toast-icon {
+            color: var(--success);
+            font-size: 1.25rem;
+        }
+        .footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            border-top: 1px solid var(--border);
+            margin-top: 2rem;
+        }
+        .footer-brand {
+            font-size: 1.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .footer p {
+            color: var(--text-muted);
+        }
+
+        /* FOV Section Styles */
+        .fov-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem 4rem;
+        }
+        .fov-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .fov-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .fov-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), #ffffff);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        .fov-card:hover::before {
+            transform: scaleX(1);
+        }
+        .fov-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 50px rgba(255, 26, 26, 0.15);
+        }
+        .fov-card.active {
+            border-color: var(--primary);
+            box-shadow: 0 0 30px rgba(255, 26, 26, 0.2), inset 0 0 30px rgba(255, 26, 26, 0.05);
+        }
+        .fov-card.active::before {
+            transform: scaleX(1);
+        }
+        .fov-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 26, 26, 0.3);
+            position: relative;
+        }
+        .fov-icon::after {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            opacity: 0.3;
+            animation: fovPulse 2s ease-in-out infinite;
+        }
+        @keyframes fovPulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0; }
+        }
+        .fov-value {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--text) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            letter-spacing: -2px;
+        }
+        .fov-label {
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+        .fov-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+        .fov-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+        .fov-tag {
+            padding: 0.4rem 1rem;
+            background: var(--surface);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .fov-tag i {
+            font-size: 0.75rem;
+            color: var(--primary);
+        }
+        .fov-recommended {
+            position: absolute;
+            top: 1rem;
+            right: -2.5rem;
+            background: var(--primary);
+            color: #fff;
+            padding: 0.25rem 3rem;
+            font-size: 0.7rem;
+            font-weight: 800;
+            transform: rotate(45deg);
+            z-index: 10;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Code rain particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -4;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            color: rgba(255, 26, 26, 0.10);
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            animation: particleFall linear infinite;
+        }
+        @keyframes particleFall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 0; }
+            8% { opacity: 0.6; }
+            92% { opacity: 0.6; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Floating ambient particles */
+        .ambient-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -6;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .ambient-particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 26, 26, 0.25);
+            border-radius: 50%;
+            animation: ambientFloat linear infinite;
+            filter: blur(1px);
+        }
+        @keyframes ambientFloat {
+            0%, 100% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0;
+            }
+            15% { opacity: 0.8; }
+            50% {
+                transform: translateY(-50vh) translateX(30px) scale(1.5);
+                opacity: 0.4;
+            }
+            85% { opacity: 0.8; }
+            100% {
+                transform: translateY(-100vh) translateX(-20px) scale(1);
+                opacity: 0;
+            }
+        }
+        /* Smooth vignette overlay */
+        .vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(0,0,0,0.4) 100%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            .weapons-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+            }
+            .card-header {
+                height: 120px;
+            }
+            .weapon-name {
+                font-size: 0.95rem;
+            }
+            .weapon-desc {
+                display: none;
+            }
+            .settings-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .big-code {
+                font-size: 1.1rem;
+                letter-spacing: 2px;
+            }
+            .brand span {
+                display: none;
+            }
+            .brand-logo-img {
+                border-radius: 10px;
+            }
+            .section-title {
+                font-size: 1.1rem;
+                gap: 0.5rem;
+            }
+            .section-title::before,
+            .section-title::after {
+                width: 25px;
+            }
+            .nav-controls {
+                gap: 0.4rem;
+            }
+            .control-btn {
+                width: 34px;
+                height: 34px;
+                font-size: 0.85rem;
+            }
+            .social-links {
+                gap: 0.25rem;
+            }
+            .social-btn {
+                width: 34px;
+                height: 34px;
+                font-size: 0.85rem;
+            }
+            .fov-grid {
+                grid-template-columns: 1fr !important;
+                gap: 1.5rem;
+            }
+            .fov-value {
+                font-size: 2.5rem !important;
+            }
+            .header {
+                padding: 2rem 1rem 1.5rem;
+            }
+            .stats-bar {
+                gap: 0.75rem;
+                margin-top: 1.5rem;
+            }
+            .stat {
+                min-width: 80px;
+                padding: 0.6rem 1rem;
+            }
+            .stat-value {
+                font-size: 1.4rem;
+            }
+            .glitch-title {
+                letter-spacing: 3px;
+                font-size: clamp(2.5rem, 10vw, 4rem);
+            }
+            .brand-icon {
+                width: 38px;
+                height: 38px;
+            }
+            .settings-preview {
+                height: 160px;
+            }
+            .settings-content {
+                padding: 1.25rem;
+            }
+            .settings-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.4rem;
+            }
+            .settings-title {
+                font-size: 1.3rem;
+            }
+            .guide-card {
+                padding: 1.5rem;
+            }
+            .footer {
+                padding: 2rem 1rem;
+            }
+            .footer-brand {
+                font-size: 1.5rem;
+            }
+            .dev-message {
+                display: none;
+            }
+            .filter-tabs {
+                gap: 0.4rem;
+            }
+            .filter-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+            .btn {
+                padding: 0.85rem;
+                font-size: 0.85rem;
+            }
+            .search-input {
+                padding: 0.85rem 0.85rem 0.85rem 2.5rem;
+            }
+            .modal-content {
+                width: 95%;
+                max-height: 85vh;
+            }
+            .modal-header {
+                padding: 0.85rem 1rem;
+                font-size: 1rem;
+            }
+            .attach-code {
+                font-size: 0.8rem;
+                padding: 0.4rem 0.8rem;
+            }
+            .toast {
+                padding: 0.85rem 1.25rem;
+                font-size: 0.9rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .brand-logo-img {
+                border-radius: 8px;
+            }
+            .weapons-grid {
+                grid-template-columns: 1fr;
+            }
+            .glitch-title {
+                font-size: clamp(2rem, 12vw, 3rem);
+                letter-spacing: 2px;
+            }
+            .fov-card {
+                padding: 2rem 1.5rem;
+            }
+            .header-subtitle {
+                font-size: 0.9rem;
+                letter-spacing: 2px;
+            }
+            .top-nav {
+                padding: 0.6rem 0.75rem;
+            }
+            .brand-icon {
+                width: 34px;
+                height: 34px;
+                border-radius: 10px;
+            }
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+        ::selection {
+            background: var(--primary);
+            color: white;
+        }
+        .dev-message {
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+            z-index: 100;
+            pointer-events: none;
+            text-transform: uppercase;
+            opacity: 0.4;
+            white-space: nowrap;
+        }
+        .gun-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 5000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(8px);
+        }
+        .gun-modal.active {
+            display: flex;
+        }
+        .modal-content {
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            border-radius: 16px;
+            max-width: 520px;
+            width: 92%;
+            max-height: 88vh;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(255, 26, 26, 0.35);
+            position: relative;
+            animation: modalPop 0.35s ease;
+        }
+        .modal-header {
+            padding: 1rem 1.25rem;
+            background: rgba(255, 26, 26, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.6rem;
+            cursor: pointer;
+            padding: 0 8px;
+        }
+        .modal-img-container {
+            position: relative;
+        }
+        .modal-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-height: 65vh;
+            object-fit: contain;
+        }
+        .attach-code {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            font-weight: bold;
+            z-index: 10;
+            letter-spacing: 2px;
+            box-shadow: 0 2px 10px rgba(255, 26, 26, 0.3);
+        }
+        .attach-code-copy {
+            margin: 1rem auto;
+            display: block;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .attach-code-copy:hover {
+            background: var(--primary-dark);
+        }
+        @keyframes modalPop {
+            0% { transform: scale(0.88); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <div class="scanlines"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="particles" id="particles"></div>
+    <div class="ambient-particles" id="ambientParticles"></div>
+    <div class="vignette"></div>
+
+    <div class="gun-modal" id="gunModal" onclick="if(event.target.id==='gunModal')closeGunModal()">
+        <div class="modal-content" onclick="event.stopImmediatePropagation()">
+            <div class="modal-header">
+                <span id="modalGunName">Gun with Attachments</span>
+                <button class="modal-close" onclick="closeGunModal()">&times;</button>
+            </div>
+            <div class="modal-img-container">
+                <img id="modalGunImg" class="modal-img" src="" alt="Attached Version">
+                <div id="modalAttachCode" class="attach-code"></div>
+            </div>
+            <button class="attach-code-copy" onclick="copyAttachCode()">Copy Attachment Code</button>
+        </div>
+    </div>
+
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="brand">
+                <div class="brand-icon">
+                    <img src="kaizen_logo.png" alt="KAIZEN" class="brand-logo-img">
+                </div>
+                <span>KAIZEN</span>
+            </div>
+           
+            <div class="nav-controls">
+                <button class="control-btn" id="themeToggle" onclick="toggleTheme()" title="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="control-btn" id="perfToggle" onclick="togglePerformance()" title="Performance Mode">
+                    <i class="fas fa-bolt"></i>
+                </button>
+               
+                <div class="social-links">
+                    <a href="https://www.instagram.com/kaizenn07?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="social-btn instagram" target="_blank" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@kaizenlovesu_?is_from_webapp=1&sender_device=pc" class="social-btn tiktok" target="_blank" title="TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="glitch-wrapper">
+            <h1 class="glitch-title">KAIZEN</h1>
+        </div>
+        <p class="header-subtitle">Pro Dev CODM Settings</p>
+       
+        <div class="stats-bar">
+            <div class="stat">
+                <i class="fas fa-crosshairs" style="font-size: 1.2rem; margin-bottom: 0.25rem; color: var(--primary); display: block;"></i>
+                <div class="stat-value" id="totalGuns">0</div>
+                <div class="stat-label">Loadouts</div>
+            </div>
+            <div class="stat">
+                <i class="fas fa-star" style="font-size: 1.2rem; margin-bottom: 0.25rem; color: var(--primary); display: block;"></i>
+                <div class="stat-value" id="favoritesCount">0</div>
+                <div class="stat-label">Favorites</div>
+            </div>
+            <div class="stat">
+                <i class="fas fa-sliders-h" style="font-size: 1.2rem; margin-bottom: 0.25rem; color: var(--primary); display: block;"></i>
+                <div class="stat-value">2</div>
+                <div class="stat-label">Settings</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SETTINGS / SENSI + HUD -->
+    <section id="settings">
+        <h2 class="section-title">
+            <i class="fas fa-cog"></i>
+            Sensi & HUD
+        </h2>
+       
+        <div class="settings-section">
+            <div class="settings-grid">
+                <div class="settings-card featured">
+                    <div class="settings-preview" data-label="Sensitivity"></div>
+                    <div class="settings-content">
+                        <div class="settings-header">
+                            <div class="settings-icon">
+                                <i class="fas fa-crosshairs"></i>
+                            </div>
+                            <h3 class="settings-title">Sensitivity</h3>
+                            <p class="settings-subtitle">Multi-purpose settings for all modes</p>
+                        </div>
+                       
+                        <div class="big-code-box">
+                            <div class="code-label">Import Code</div>
+                            <div class="big-code" id="sensiCode">7640430040472449400</div>
+                        </div>
+                       
+                        <div class="settings-actions">
+                            <button class="btn btn-primary" onclick="copySetting('sensi')">
+                                <i class="fas fa-copy"></i> Copy Code
+                            </button>
+                            <button class="btn btn-secondary" onclick="shareSetting('Sensitivity')">
+                                <i class="fas fa-share-alt"></i> Share
+                            </button>
+                        </div>
+                       
+                        <div class="settings-features">
+                            <span class="feature-tag"><i class="fas fa-camera"></i> Camera: Custom</span>
+                            <span class="feature-tag"><i class="fas fa-dot-circle"></i> ADS: Precision</span>
+                            <span class="feature-tag"><i class="fas fa-mobile-alt"></i> Gyro: Enabled</span>
+                            <span class="feature-tag"><i class="fas fa-fire"></i> Firing: Optimized</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="settings-card">
+                    <div class="settings-preview" data-label="HUD Layout"></div>
+                    <div class="settings-content">
+                        <div class="settings-header">
+                            <div class="settings-icon">
+                                <i class="fas fa-gamepad"></i>
+                            </div>
+                            <h3 class="settings-title">HUD Layout</h3>
+                            <p class="settings-subtitle">Optimized 3-finger claw setup</p>
+                        </div>
+                       
+                        <div class="big-code-box">
+                            <div class="code-label">Import Code</div>
+                            <div class="big-code" id="hudCode">7269382108260355471-7269382108260355472</div>
+                        </div>
+                       
+                        <div class="settings-actions">
+                            <button class="btn btn-primary" onclick="copySetting('hud')">
+                                <i class="fas fa-copy"></i> Copy Code
+                            </button>
+                            <button class="btn btn-secondary" onclick="shareSetting('HUD Layout')">
+                                <i class="fas fa-share-alt"></i> Share
+                            </button>
+                        </div>
+                       
+                        <div class="settings-features">
+                            <span class="feature-tag"><i class="fas fa-hand-paper"></i> 3-Finger</span>
+                            <span class="feature-tag"><i class="fas fa-arrow-left"></i> Left Fire</span>
+                            <span class="feature-tag"><i class="fas fa-arrow-right"></i> Right ADS</span>
+                            <span class="feature-tag"><i class="fas fa-eye"></i> Transparent</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOADOUTS -->
+    <section id="loadouts">
+        <h2 class="section-title">
+            <i class="fas fa-shield-alt"></i>
+            Loadouts
+        </h2>
+       
+        <div class="controls">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search weapons..." autocomplete="off">
+            </div>
+           
+            <div class="filter-tabs">
+                <button class="filter-btn active" onclick="filterWeapons('all', this)">
+                    <i class="fas fa-layer-group"></i> All
+                </button>
+                <button class="filter-btn" onclick="filterWeapons('ar', this)">
+                    <i class="fas fa-rifle"></i> AR
+                </button>
+                <button class="filter-btn" onclick="filterWeapons('smg', this)">
+                    <i class="fas fa-wind"></i> SMG
+                </button>
+                <button class="filter-btn" onclick="filterWeapons('lmg', this)">
+                    <i class="fas fa-grip-vertical"></i> LMG
+                </button>
+                <button class="filter-btn" onclick="filterWeapons('shotgun', this)">
+                    <i class="fas fa-skull"></i> SG
+                </button>
+                <button class="filter-btn" onclick="filterWeapons('marksman', this)">
+                    <i class="fas fa-crosshairs"></i> Marksman
+                </button>
+                <button class="filter-btn" onclick="filterWeapons('sniper', this)">
+                    <i class="fas fa-crosshairs"></i> Sniper
+                </button>
+            </div>
+        </div>
+        <div class="weapons-container">
+            <div class="weapons-grid" id="weaponsGrid">
+            </div>
+        </div>
+    </section>
+
+    <!-- FOV -->
+    <section id="fov">
+        <h2 class="section-title">
+            <i class="fas fa-expand"></i>
+            Field of View
+        </h2>
+       
+        <div class="fov-section">
+            <div class="fov-grid">
+                <div class="fov-card" onclick="selectFOV(this, 90)">
+                    <div class="fov-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="fov-value">90</div>
+                    <div class="fov-label">FOV RANGE</div>
+                    <p class="fov-desc">good vision = good accuracy</p>
+                    <div class="fov-tags">
+                        <span class="fov-tag"><i class="fas fa-balance-scale"></i> Balanced</span>
+                        <span class="fov-tag"><i class="fas fa-user"></i>good for aggressive player</span>
+                    </div>
+                </div>
+                <div class="fov-card active" onclick="selectFOV(this, 100)">
+                    <div class="fov-recommended">Recommended</div>
+                    <div class="fov-icon">
+                        <i class="fas fa-expand-arrows-alt"></i>
+                    </div>
+                    <div class="fov-value">100</div>
+                    <div class="fov-label">FOV FPP</div>
+                    <p class="fov-desc">enough to see your enemies clearly</p>
+                    <div class="fov-tags">
+                        <span class="fov-tag"><i class="fas fa-trophy"></i> Competitive</span>
+                        <span class="fov-tag"><i class="fas fa-star"></i> Pro</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW TO USE -->
+    <section id="guide">
+        <h2 class="section-title">
+            <i class="fas fa-book"></i>
+            How To Use
+        </h2>
+       
+        <div class="guide-section">
+            <div class="guide-grid">
+                <div class="guide-card">
+                    <div class="step-number">1</div>
+                    <h3 class="guide-title">Copy Code</h3>
+                    <p class="guide-text">Click the copy button on any loadout or setting card</p>
+                </div>
+                <div class="guide-card">
+                    <div class="step-number">2</div>
+                    <h3 class="guide-title">Open Game</h3>
+                    <p class="guide-text">Launch CODM and go to loadout or settings menu</p>
+                </div>
+                <div class="guide-card">
+                    <div class="step-number">3</div>
+                    <h3 class="guide-title">Import</h3>
+                    <p class="guide-text">Click Import button and paste the code</p>
+                </div>
+                <div class="guide-card">
+                    <div class="step-number">4</div>
+                    <h3 class="guide-title">Dominate</h3>
+                    <p class="guide-text">Equip and start destroying lobbies</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="toast" id="toast">
+        <span class="toast-icon"><i class="fas fa-check-circle"></i></span>
+        <span id="toastMessage">Copied to clipboard!</span>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-brand">KAIZEN</div>
+        <p>kaizen the slide cancel man</p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem; opacity: 0.6;">&copy; 2025 KAIZEN. All rights reserved.</p>
+    </footer>
+
+    <div class="dev-message">optimized for competitive play</div>
+
+    <script>
+        const weapons = [
+            { name: "Pharo", type: "smg", image: "https://i.imgur.com/iilgxP4.jpg", attach: "https://i.imgur.com/iilgxP4.jpg", season: "Recent", description: "4-round burst SMG, deadly close range", code: "Pharo-1C2B4A7G8B" },
+            { name: "CX-9", type: "smg", image: "https://i.imgur.com/YMEIOds.jpg", attach: "https://i.imgur.com/YMEIOds.jpg", season: "Recent", description: "High fire-rate SMG, great mobility", code: "CX-9-2C4A5B8C9A" },
+            { name: "QXR", type: "smg", image: "https://i.imgur.com/OkTtS3c.jpg", attach: "https://i.imgur.com/OkTtS3c.jpg", season: "Recent", description: "Versatile SMG with low recoil", code: "QXR-1C2C5I8A9A" },
+            { name: "Switchblade X9", type: "smg", image: "https://i.imgur.com/mmZSQp4.jpg", attach: "https://i.imgur.com/mmZSQp4.jpg", season: "Recent", description: "Unique burst fire, high damage", code: "Switchblade X9-1C2C4B8A9A" },
+            { name: "USS 9", type: "smg", image: "https://i.imgur.com/HRKlbT3.jpg", attach: "https://i.imgur.com/HRKlbT3.jpg", season: "Recent", description: "Silent killer, great for flanking", code: "USS 9-1A2D4A8C9A" },
+            { name: "QQ9", type: "smg", image: "https://i.imgur.com/isxhu7M.jpg", attach: "https://i.imgur.com/isxhu7M.jpg", season: "Recent", description: "Fast ADS, aggressive SMG playstyle", code: "QQ9-1C2C4A8C9B" },
+            { name: "VMP", type: "smg", image: "https://i.imgur.com/nCQOCB9.jpg", attach: "https://i.imgur.com/nCQOCB9.jpg", season: "Recent", description: "High mobility, great for rushing", code: "VMP-2D4C5H8D9C" },
+            { name: "RAM-7", type: "ar", image: "https://i.imgur.com/1F4fzji.jpg", attach: "https://i.imgur.com/1F4fzji.jpg", season: "Recent", description: "Aggressive close-mid AR", code: "RAM-7-1A2B4C8A9B" },
+            { name: "BP50", type: "ar", image: "https://i.imgur.com/sVyKSXz.jpg", attach: "https://i.imgur.com/sVyKSXz.jpg", season: "Recent", description: "Versatile AR, good at all ranges", code: "BP50-1D2C4B5B8B" },
+            { name: "Chopper", type: "lmg", image: "https://i.imgur.com/ghfpFT1.jpg", attach: "https://i.imgur.com/ghfpFT1.jpg", season: "Recent", description: "High capacity, great for holding angles", code: "Chopper-1A2A5E6C7G" },
+            { name: "HS0405", type: "shotgun", image: "https://imgur.com/0nmpWEj.jpg", attach: "https://imgur.com/0nmpWEj.jpg", season: "Recent", description: "Pump-action shotgun, one-shot kill", code: "HS0405-1F2A4A6B9A" },
+            { name: "KRM-262", type: "shotgun", image: "https://i.imgur.com/S3VZJdG.jpg", attach: "https://i.imgur.com/S3VZJdG.jpg", season: "Recent", description: "Reliable pump shotgun, consistent damage", code: "KRM-262-1C2A4A5E6B" },
+            { name: "SO-14", type: "marksman", image: "https://i.imgur.com/f2Y6sNL.jpg", attach: "https://i.imgur.com/f2Y6sNL.jpg", season: "Recent", description: "Semi-auto marksman rifle", code: "SO-14-1C2D4A5D9B" },
+            { name: "LW3-Tundra", type: "sniper", image: "https://i.imgur.com/4a9xrwl.jpg", attach: "https://i.imgur.com/4a9xrwl.jpg", season: "Recent", description: "One-shot sniper, best for quickscoping", code: "LW3-Tundra-2B4D5A8A9E" },
+            { name: "DL Q33", type: "sniper", image: "https://i.imgur.com/BLoMQBi.jpg", attach: "https://i.imgur.com/BLoMQBi.jpg", season: "Recent", description: "Bolt-action sniper, high damage", code: "DL Q33-2A4A5A8A" },
+            { name: "Locus", type: "sniper", image: "https://i.imgur.com/aFQXroE.jpg", attach: "https://i.imgur.com/aFQXroE.jpg", season: "Recent", description: "Fast handling bolt-action sniper", code: "Locus-2A4B5A8C9C" },
+        ];
+
+        let favorites = JSON.parse(localStorage.getItem('kaizen_favorites')) || [];
+        let currentFilter = 'all';
+        let currentAttachCode = '';
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('kaizen_theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            updateThemeIcon(savedTheme);
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('kaizen_theme', next);
+            updateThemeIcon(next);
+            showToast(`${next.charAt(0).toUpperCase() + next.slice(1)} mode activated`);
+        }
+
+        function updateThemeIcon(theme) {
+            const btn = document.getElementById('themeToggle');
+            btn.innerHTML = theme === 'dark' ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+        }
+
+        function initPerformance() {
+            const savedPerf = localStorage.getItem('kaizen_performance');
+            if (savedPerf === 'true') {
+                document.body.classList.add('performance-mode');
+                document.getElementById('perfToggle').classList.add('active');
+            }
+        }
+
+        function togglePerformance() {
+            const body = document.body;
+            const btn = document.getElementById('perfToggle');
+            const isPerf = body.classList.toggle('performance-mode');
+           
+            if (isPerf) {
+                btn.classList.add('active');
+                localStorage.setItem('kaizen_performance', 'true');
+                showToast('Performance mode ON - Effects disabled');
+            } else {
+                btn.classList.remove('active');
+                localStorage.removeItem('kaizen_performance');
+                showToast('Performance mode OFF - Effects enabled');
+            }
+        }
+
+        function showGunModal(attachSrc, name, code) {
+            document.getElementById('modalGunImg').src = attachSrc;
+            document.getElementById('modalGunName').textContent = name + " (Attachments)";
+            document.getElementById('modalAttachCode').textContent = code;
+            currentAttachCode = code;
+            document.getElementById('gunModal').classList.add('active');
+        }
+
+        function closeGunModal() {
+            document.getElementById('gunModal').classList.remove('active');
+        }
+
+        function copyAttachCode() {
+            navigator.clipboard.writeText(currentAttachCode).then(() => {
+                showToast('Attachment code copied!');
+            });
+        }
+
+        function selectFOV(card, fovValue) {
+            document.querySelectorAll('.fov-card').forEach(c => c.classList.remove('active'));
+            card.classList.add('active');
+            showToast(`FOV ${fovValue} selected - Set in game settings!`);
+        }
+
+        // Ambient floating particles
+        function createAmbientParticles() {
+            const container = document.getElementById('ambientParticles');
+            const particleCount = window.innerWidth < 768 ? 8 : 15;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'ambient-particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 15 + 15) + 's';
+                particle.style.animationDelay = (Math.random() * 20) + 's';
+                const size = Math.random() * 2 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                container.appendChild(particle);
+            }
+        }
+
+        // Code rain particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const chars = '01<>/{}[];:=+-*#@!^~|\\';
+            for (let i = 0; i < 25; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.textContent = chars[Math.floor(Math.random() * chars.length)];
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particle.style.animationDelay = (Math.random() * 10) + 's';
+                particle.style.fontSize = (Math.random() * 8 + 10) + 'px';
+                container.appendChild(particle);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            initPerformance();
+            createParticles();
+            createAmbientParticles();
+            updateStats();
+            renderWeapons(weapons);
+           
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                searchWeapons(e.target.value);
+            });
+        });
+
+        function updateStats() {
+            document.getElementById('totalGuns').textContent = weapons.length;
+            document.getElementById('favoritesCount').textContent = favorites.length;
+        }
+
+        function renderWeapons(weaponsToRender) {
+            const grid = document.getElementById('weaponsGrid');
+            grid.innerHTML = '';
+           
+            weaponsToRender.forEach((weapon, index) => {
+                const card = document.createElement('div');
+                card.className = 'weapon-card';
+                card.style.animationDelay = `${index * 0.05}s`;
+               
+                const isFav = favorites.includes(weapon.name);
+                const newBadge = weapon.isNew ? '<span class="badge badge-new"><i class="fas fa-bolt"></i> NEW</span>' : '';
+               
+                const typeIcons = {
+                    'ar': 'fa-rifle',
+                    'smg': 'fa-wind',
+                    'lmg': 'fa-grip-vertical',
+                    'shotgun': 'fa-skull',
+                    'marksman': 'fa-crosshairs',
+                    'sniper': 'fa-crosshairs'
+                };
+               
+                const typeIcon = typeIcons[weapon.type] || 'fa-crosshairs';
+               
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div class="badges">
+                            ${newBadge}
+                            <span class="badge badge-season"><i class="fas fa-trophy"></i> ${weapon.season}</span>
+                        </div>
+                        <div class="card-actions-top">
+                            <button class="action-btn ${isFav ? 'active' : ''}" onclick="toggleFavorite('${weapon.name}', this); event.stopImmediatePropagation()" title="Favorite">
+                                <i class="${isFav ? 'fas' : 'far'} fa-heart"></i>
+                            </button>
+                        </div>
+                        <img src="${weapon.image}" alt="${weapon.name}" class="weapon-img" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 250%22><rect fill=%22%230a0a0a%22 width=%22400%22 height=%22250%22/><text fill=%22%23ff1a1a%22 x=%2250%%22 y=%2250%%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2220%22>${weapon.name}</text></svg>'">
+                    </div>
+                    <div class="card-body">
+                        <div class="weapon-type"><i class="fas ${typeIcon}"></i> ${weapon.type.toUpperCase()}</div>
+                        <h3 class="weapon-name">${weapon.name}</h3>
+                        <p class="weapon-desc">${weapon.description}</p>
+                    </div>
+                `;
+                card.onclick = () => showGunModal(weapon.attach, weapon.name, weapon.code);
+                grid.appendChild(card);
+            });
+        }
+
+        function filterWeapons(type, btn) {
+            currentFilter = type;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+           
+            let filtered = type === 'all' ? weapons : weapons.filter(w => w.type === type);
+            renderWeapons(filtered);
+            showToast(`${filtered.length} weapons found`);
+        }
+
+        function searchWeapons(query) {
+            const filtered = weapons.filter(w =>
+                w.name.toLowerCase().includes(query.toLowerCase()) ||
+                w.type.toLowerCase().includes(query.toLowerCase())
+            );
+            renderWeapons(filtered);
+        }
+
+        function toggleFavorite(name, btn) {
+            if (favorites.includes(name)) {
+                favorites = favorites.filter(f => f !== name);
+                btn.innerHTML = '<i class="far fa-heart"></i>';
+                btn.classList.remove('active');
+                showToast('Removed from favorites');
+            } else {
+                favorites.push(name);
+                btn.innerHTML = '<i class="fas fa-heart"></i>';
+                btn.classList.add('active');
+                showToast('Added to favorites');
+            }
+            localStorage.setItem('kaizen_favorites', JSON.stringify(favorites));
+            updateStats();
+        }
+
+        function copySetting(type) {
+            const code = type === 'sensi' ? document.getElementById('sensiCode').textContent : document.getElementById('hudCode').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                showToast(`${type === 'sensi' ? 'Sensitivity' : 'HUD'} code copied!`);
+            });
+            if (navigator.vibrate) navigator.vibrate(50);
+        }
+
+        function shareSetting(name) {
+            const text = `Check out this ${name} by KAIZEN!`;
+            if (navigator.share) {
+                navigator.share({ title: 'KAIZEN', text: text, url: window.location.href });
+            } else {
+                navigator.clipboard.writeText(text + ' ' + window.location.href);
+                showToast('Share text copied!');
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+    </script>
+</body>
+</html>
